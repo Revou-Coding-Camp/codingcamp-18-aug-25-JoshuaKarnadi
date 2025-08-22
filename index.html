@@ -1,31 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Todo List - Yama</title>
 
     <!-- CSS External -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    
-    <!-- Hero website -->
-    <header>
-        <h1>Todo List</h1>
-    </header>
 
-    <!-- Main Content, Todo List Form, List Todo -->
-    <main></main>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <div class="container mx-auto px-4 py-8 flex-grow">
+        <!-- Hero Website -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-blue-600">Todo List</h1>
+        </header>
 
+        <!-- Main Content, Todo List Form, List Todo -->
+        <main class="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-6">
+            <!-- Form Input -->
+            <form id="todo-form" class="mb-6">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="task-input" placeholder="Add a new task" 
+                           class="flex-grow border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="date" id="due-date-input" 
+                           class="border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="submit" 
+                            class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded transition-colors">Add</button>
+                </div>
+                <div id="error-message" class="text-red-500 mt-2 text-sm hidden"></div>
+            </form>
 
-    <footer>
+            <!-- Action button section -->
+            <section class="mb-6 flex justify-between">
+                <div class="flex gap-2">
+                    <button id="filter-all" class="bg-blue-500 text-white p-2 rounded filter-btn active">All</button>
+                    <button id="filter-active" class="bg-gray-300 text-gray-700 p-2 rounded filter-btn">Active</button>
+                    <button id="filter-completed" class="bg-gray-300 text-gray-700 p-2 rounded filter-btn">Completed</button>
+                </div>
+                <button id="delete-all" class="bg-red-500 hover:bg-red-600 text-white p-2 rounded transition-colors">Delete All</button>
+            </section>
+
+            <!-- List of Task -->
+            <section>
+                <header class="mb-4">
+                    <h2 class="text-2xl font-semibold text-gray-700">Tasks</h2>
+                </header>
+
+                <ul class="my-4" id="task-list">
+                    <!-- Tasks will be added here dynamically -->
+                </ul>
+                
+                <div id="empty-state" class="text-center py-8 text-gray-500 hidden">
+                    <p>No tasks yet. Add a task to get started!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="bg-gray-800 text-white text-center py-4 mt-8">
         <span>&copy; 2025 Joshua Yovany Karnadi. All rights reserved.</span>
     </footer>
-
-
 
     <!-- JS External -->
     <script src="js/script.js"></script>
 </body>
+
 </html>
